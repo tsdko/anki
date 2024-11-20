@@ -11,12 +11,13 @@ import json
 
 from anki.lang import _, ngettext
 from aqt.qt import *
-from anki.utils import stripHTML, bodyClass
+from anki.utils import stripHTML
 from anki.hooks import addHook, runHook, runFilter
 from anki.sound import playFromText, clearAudioQueue, play
 from aqt.utils import mungeQA, tooltip, askUserDialog, \
     downArrow, qtMenuShortcutWorkaround
 from aqt.sound import getAudio
+from aqt.theme import theme_manager
 import aqt
 
 
@@ -172,7 +173,7 @@ The front of this card is empty. Please run Tools>Empty Cards.""")
         q = self._mungeQA(q)
         q = runFilter("prepareQA", q, c, "reviewQuestion")
 
-        bodyclass = bodyClass(self.mw.col, c)
+        bodyclass = theme_manager.body_classes_for_card_ord(c.ord)
 
         self.web.eval("_showQuestion(%s,'%s');" % (json.dumps(q), bodyclass))
         self._drawFlag()
@@ -522,9 +523,9 @@ time = %(time)d;
         idx = self.mw.col.sched.countIdx(self.card)
         counts[idx] = "<u>%s</u>" % (counts[idx])
         space = " + "
-        ctxt = '<font color="#000099">%s</font>' % counts[0]
-        ctxt += space + '<font color="#C35617">%s</font>' % counts[1]
-        ctxt += space + '<font color="#007700">%s</font>' % counts[2]
+        ctxt = "<span class=new-count>%s</span>" % counts[0]
+        ctxt += space + "<span class=learn-count>%s</span>" % counts[1]
+        ctxt += space + "<span class=review-count>%s</span>" % counts[2]
         return ctxt
 
     def _defaultEase(self):

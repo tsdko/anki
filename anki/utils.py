@@ -192,11 +192,12 @@ def entsToTxt(html):
         return text # leave as is
     return reEnts.sub(fixup, html)
 
-def bodyClass(col, card):
-    bodyclass = "card card%d" % (card.ord+1)
-    if col.conf.get("nightMode"):
-        bodyclass += " nightMode"
-    return bodyclass
+# legacy function
+def bodyClass(col, card) -> str:
+    from aqt.theme import theme_manager
+
+    print("bodyClass() deprecated")
+    return theme_manager.body_classes_for_card_ord(card.ord)
 
 # IDs
 ##############################################################################

@@ -451,3 +451,21 @@ please see:
                 self.setGlMode("software")
         elif mode == "angle":
             self.setGlMode("software")
+
+    # Helpers
+    ######################################################################
+    def uiScale(self) -> float:
+        return self.meta.get("uiScale", 1.0)
+    def setUiScale(self, scale: float) -> None:
+        self.meta["uiScale"] = scale
+    def last_addon_update_check(self) -> int:
+        return self.meta.get("last_addon_update_check", 0)
+
+    def set_last_addon_update_check(self, secs):
+        self.meta["last_addon_update_check"] = secs
+
+    def night_mode(self) -> bool:
+        return self.meta.get("night_mode", False)
+
+    def set_night_mode(self, on: bool) -> None:
+        self.meta["night_mode"] = on

@@ -3,6 +3,7 @@
 # License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
 from aqt.qt import *
+from aqt.theme import theme_manager
 import re, os, sys, subprocess
 import aqt
 from anki.sound import stripSounds
@@ -445,10 +446,11 @@ def tooltip(msg, period=3000, parent=None):
     lab.setFrameStyle(QFrame.Panel)
     lab.setLineWidth(2)
     lab.setWindowFlags(Qt.ToolTip)
-    p = QPalette()
-    p.setColor(QPalette.Window, QColor("#feffc4"))
-    p.setColor(QPalette.WindowText, QColor("#000000"))
-    lab.setPalette(p)
+    if not theme_manager.night_mode:
+        p = QPalette()
+        p.setColor(QPalette.Window, QColor("#feffc4"))
+        p.setColor(QPalette.WindowText, QColor("#000000"))
+        lab.setPalette(p)
     lab.move(
         aw.mapToGlobal(QPoint(0, -100 + aw.height())))
     lab.show()

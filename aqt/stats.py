@@ -3,6 +3,7 @@
 # License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
 from aqt.qt import *
+from aqt.theme import theme_manager
 import os, time
 from aqt.utils import saveGeom, restoreGeom, maybeHideClose, addCloseShortcut, \
     tooltip, getSaveFile
@@ -25,6 +26,8 @@ class DeckStats(QDialog):
         self.wholeCollection = False
         self.setMinimumWidth(700)
         f = self.form
+        if theme_manager.night_mode and not theme_manager.macos_dark_mode():
+            self.setStyleSheet("QGroupBox { padding-top: 0; }")
         f.setupUi(self)
         restoreGeom(self, self.name)
         b = f.buttonBox.addButton(_("Save PDF"),

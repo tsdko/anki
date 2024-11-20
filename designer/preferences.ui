@@ -97,7 +97,7 @@
        <item>
         <widget class="QCheckBox" name="nightMode">
          <property name="text">
-          <string>Show cards as white on black (night mode)</string>
+          <string>Night mode</string>
          </property>
         </widget>
        </item>

@@ -14,9 +14,7 @@ import json
 from aqt.qt import *
 import anki
 import aqt.forms
-from anki.utils import fmtTimeSpan, ids2str, htmlToTextLine, \
-    isWin, intTime, \
-    isMac, bodyClass
+from anki.utils import fmtTimeSpan, htmlToTextLine, ids2str, intTime, isMac, isWin
 from aqt.utils import saveGeom, restoreGeom, saveSplitter, restoreSplitter, \
     saveHeader, restoreHeader, saveState, restoreState, getTag, \
     showInfo, askUser, tooltip, openHelp, showWarning, shortcut, mungeQA, \
@@ -24,6 +22,7 @@ from aqt.utils import saveGeom, restoreGeom, saveSplitter, restoreSplitter, \
 from anki.lang import _
 from anki.hooks import runHook, addHook, remHook, runFilter
 from aqt.webview import AnkiWebView
+from aqt.theme import theme_manager
 from anki.consts import *
 from anki.sound import clearAudioQueue, allSounds, play
 
@@ -330,16 +329,6 @@ class DataModel(QAbstractTableModel):
 # Line painter
 ######################################################################
 
-COLOUR_SUSPENDED = "#FFFFB2"
-COLOUR_MARKED = "#ccc"
-
-flagColours = {
-    1: "#ffaaaa",
-    2: "#ffb347",
-    3: "#82E0AA",
-    4: "#85C1E9",
-}
-
 class StatusDelegate(QItemDelegate):
 
     def __init__(self, browser, model):
@@ -363,13 +352,13 @@ class StatusDelegate(QItemDelegate):
 
         col = None
         if c.userFlag() > 0:
-            col = flagColours[c.userFlag()]
+            col = theme_manager.qcolor(f"flag{c.userFlag()}-bg")
         elif c.note().hasTag("Marked"):
-            col = COLOUR_MARKED
+            col = theme_manager.qcolor("marked-bg")
         elif c.queue == -1:
-            col = COLOUR_SUSPENDED
+            col = theme_manager.qcolor("suspended-bg")
         if col:
-            brush = QBrush(QColor(col))
+            brush = QBrush(col)
             painter.save()
             painter.fillRect(option.rect, brush)
             painter.restore()
@@ -634,7 +623,11 @@ class Browser(QMainWindow):
         self.form.tableView.selectionModel()
         self.form.tableView.setItemDelegate(StatusDelegate(self, self.model))
         self.form.tableView.selectionModel().selectionChanged.connect(self.onRowChanged)
-        self.form.tableView.setStyleSheet("QTableView{ selection-background-color: rgba(127, 127, 127, 50);  }")
+        if not theme_manager.night_mode:
+            self.form.tableView.setStyleSheet(
+                "QTableView{ selection-background-color: rgba(150, 150, 150, 50); "
+                "selection-color: black; }"
+            )
         self.singleCard = False
 
     def setupEditor(self):
@@ -1411,7 +1404,7 @@ where id in %s""" % ids2str(sf))
                 txt = c.a()
             txt = re.sub(r"\[\[type:[^]]+\]\]", "", txt)
 
-            bodyclass = bodyClass(self.mw.col, c)
+            bodyclass = theme_manager.body_classes_for_card_ord(c.ord)
 
             clearAudioQueue()
             if self.mw.reviewer.autoplay(c):

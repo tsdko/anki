@@ -12,8 +12,9 @@ from anki.sound import playFromText, clearAudioQueue
 from aqt.utils import saveGeom, restoreGeom, mungeQA,\
     showInfo, askUser, getOnlyText, \
      showWarning, openHelp, downArrow
-from anki.utils import isMac, isWin, joinFields, bodyClass
+from anki.utils import isMac, isWin, joinFields
 from aqt.webview import AnkiWebView
+from aqt.theme import theme_manager
 import json
 from anki.hooks import runFilter
 from anki.lang import _, ngettext
@@ -301,7 +302,7 @@ Please create a new card type first."""))
         c = self.card
         ti = self.maybeTextInput
 
-        bodyclass = bodyClass(self.mw.col, c)
+        bodyclass = theme_manager.body_classes_for_card_ord(c.ord)
 
         q = ti(mungeQA(self.mw.col, c.q(reload=True)))
         q = runFilter("prepareQA", q, c, "clayoutQuestion")

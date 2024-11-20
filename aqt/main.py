@@ -8,7 +8,6 @@ import zipfile
 import gc
 import time
 import faulthandler
-import platform
 from threading import Thread
 
 from send2trash import send2trash
@@ -28,6 +27,7 @@ import anki.mpv
 from aqt.utils import saveGeom, restoreGeom, showInfo, showWarning, \
     restoreState, getOnlyText, askUser, showText, tooltip, \
     openHelp, openLink, checkInvalidFilename, getFile
+from aqt.theme import theme_manager
 from aqt.qt import sip
 from anki.lang import _, ngettext
 
@@ -72,9 +72,9 @@ class AnkiQt(QMainWindow):
         self.setupMediaServer()
         self.setupSound()
         self.setupSpellCheck()
+        self.setupStyle()
         self.setupMainWindow()
         self.setupSystemSpecific()
-        self.setupStyle()
         self.setupMenus()
         self.setupProgress()
         self.setupErrorHandler()
@@ -721,33 +721,8 @@ title="%s" %s>%s</button>''' % (
         return True
 
     def setupStyle(self):
-        buf = ""
-
-        if isWin and platform.release() == '10':
-            # add missing bottom border to menubar
-            buf += """
-QMenuBar {
-  border-bottom: 1px solid #aaa;
-  background: white;
-}        
-"""
-            # qt bug? setting the above changes the browser sidebar
-            # to white as well, so set it back
-            buf += """
-QTreeWidget {
-  background: #eee;
-}            
-            """
-
-        # allow addons to modify the styling
-        buf = runFilter("setupStyle", buf)
-
-        # allow users to extend styling
-        p = os.path.join(aqt.mw.pm.base, "style.css")
-        if os.path.exists(p):
-            buf += open(p).read()
-
-        self.app.setStyleSheet(buf)
+        theme_manager.night_mode = self.pm.night_mode()
+        theme_manager.apply_style(self.app)
 
     # Key handling
     ##########################################################################

@@ -354,10 +354,10 @@ class Editor:
         cols = []
         err = None
         for f in self.note.fields:
-            cols.append("#fff")
+            cols.append("")
         err = self.note.dupeOrEmpty()
         if err == 2:
-            cols[0] = "#fcc"
+            cols[0] = "dupe"
             self.web.eval("showDupes();")
         else:
             self.web.eval("hideDupes();")
