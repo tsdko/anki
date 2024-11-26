@@ -305,10 +305,6 @@ def _run(argv=None, exec=True):
     # gl workarounds
     setupGL(pm)
 
-    # opt in to full hidpi support?
-    if not os.environ.get("ANKI_NOHIGHDPI"):
-        QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_EnableHighDpiScaling)
-
     # create the app
     QCoreApplication.setApplicationName("Anki")
     QGuiApplication.setDesktopFileName("anki.desktop")
