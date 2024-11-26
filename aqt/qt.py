@@ -11,16 +11,22 @@ os.environ["LIBOVERLAY_SCROLLBAR"] = "0"
 
 from anki.utils import isWin, isMac
 
-from PyQt5.Qt import *
+from PyQt6.QtCore import *
+from PyQt6.QtNetwork import *
+from PyQt6.QtGui import *
+from PyQt6.QtWidgets import *
+from PyQt6.QtOpenGL import *
 # trigger explicit message in case of missing libraries
 # instead of silently failing to import
-from PyQt5.QtWebEngineWidgets import *
+from PyQt6.QtWebChannel import *
+from PyQt6.QtWebEngineCore import *
+from PyQt6.QtWebEngineWidgets import *
 try:
-    from PyQt5 import sip
+    from PyQt6 import sip
 except ImportError:
     import sip
 
-from PyQt5.QtCore import pyqtRemoveInputHook # pylint: disable=no-name-in-module
+from PyQt6.QtCore import pyqtRemoveInputHook # pylint: disable=no-name-in-module
 
 def debug():
     from pdb import set_trace
@@ -41,10 +47,3 @@ if os.environ.get("DEBUG"):
 qtmajor = (QT_VERSION & 0xff0000) >> 16
 qtminor = (QT_VERSION & 0x00ff00) >> 8
 qtpoint = QT_VERSION & 0xff
-
-if qtmajor != 5 or qtminor < 9 or qtminor == 10:
-    raise Exception("Anki does not support your Qt version.")
-
-# GUI code assumes python 3.6+
-if sys.version_info[0] < 3 or sys.version_info[1] < 6:
-    raise Exception("Anki requires Python 3.6+")
