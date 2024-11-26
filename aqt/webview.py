@@ -195,8 +195,8 @@ class AnkiWebView(QWebEngineView):
 
         if isMac:
             return 1
-        screen = QApplication.desktop().screen()
-        dpi = screen.logicalDpiX()
+        screen = self.screen()
+        dpi = screen.logicalDotsPerInchX()
         factor = dpi / 96.0
         if isLin:
             factor = max(1, factor)
