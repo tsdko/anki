@@ -265,9 +265,9 @@ Please create a new card type first."""))
         self.tform.front.setAcceptRichText(False)
         self.tform.css.setAcceptRichText(False)
         self.tform.back.setAcceptRichText(False)
-        self.tform.front.setTabStopWidth(30)
-        self.tform.css.setTabStopWidth(30)
-        self.tform.back.setTabStopWidth(30)
+        self.tform.front.setTabStopDistance(30)
+        self.tform.css.setTabStopDistance(30)
+        self.tform.back.setTabStopDistance(30)
         self.redrawing = False
 
     def saveCard(self):
