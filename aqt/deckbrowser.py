@@ -217,7 +217,7 @@ where id > ?""", (self.mw.col.sched.dayCutoff-86400)*1000)
         a = m.addAction(_("Delete"))
         a.triggered.connect(lambda b, did=did: self._delete(did))
         runHook("showDeckOptions", m, did)
-        m.exec_(QCursor.pos())
+        m.exec(QCursor.pos())
 
     def _export(self, did):
         self.mw.onExport(did=did)

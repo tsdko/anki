@@ -46,7 +46,7 @@ class ChangeMap(QDialog):
         self.field = None
 
     def getField(self):
-        self.exec_()
+        self.exec()
         return self.field
 
     def accept(self):
@@ -84,7 +84,7 @@ class ImportDialog(QDialog):
         # import button
         b = QPushButton(_("Import"))
         self.frm.buttonBox.addButton(b, QDialogButtonBox.ButtonRole.AcceptRole)
-        self.exec_()
+        self.exec()
 
     def setupOptions(self):
         self.model = self.mw.col.models.current()

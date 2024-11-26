@@ -147,7 +147,7 @@ class AddCards(QDialog):
                 a = m.addAction(_("(Note deleted)"))
                 a.setEnabled(False)
         runHook("AddCards.onHistory", self, m)
-        m.exec_(self.historyButton.mapToGlobal(QPoint(0,0)))
+        m.exec(self.historyButton.mapToGlobal(QPoint(0,0)))
 
     def editHistory(self, nid):
         browser = aqt.dialogs.open("Browser", self.mw)

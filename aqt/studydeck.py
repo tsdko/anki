@@ -54,7 +54,7 @@ class StudyDeck(QDialog):
         self.show()
         # redraw after show so position at center correct
         self.redraw("", current)
-        self.exec_()
+        self.exec()
 
     def eventFilter(self, obj, evt):
         if evt.type() == QEvent.Type.KeyPress:

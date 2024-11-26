@@ -399,7 +399,7 @@ class Editor:
         form.buttonBox.helpRequested.connect(lambda: openHelp("editor"))
         form.textEdit.setPlainText(self.note.fields[field])
         form.textEdit.moveCursor(QTextCursor.MoveOperation.End)
-        d.exec_()
+        d.exec()
         html = form.textEdit.toPlainText()
         # filter html through beautifulsoup so we can strip out things like a
         # leading </div>
@@ -781,7 +781,7 @@ to a cloze type first, via Edit>Change Note Type."""))
 
         qtMenuShortcutWorkaround(m)
 
-        m.exec_(QCursor.pos())
+        m.exec(QCursor.pos())
 
     # LaTeX
     ######################################################################

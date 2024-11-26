@@ -444,7 +444,7 @@ adjust the template manually to switch the question and answer."""))
         a = m.addAction(_("Browser Appearance..."))
         a.triggered.connect(self.onBrowserDisplay)
 
-        m.exec_(self.topAreaForm.templateOptions.mapToGlobal(QPoint(0,0)))
+        m.exec(self.topAreaForm.templateOptions.mapToGlobal(QPoint(0,0)))
 
     def onBrowserDisplay(self):
         d = QDialog()
@@ -458,7 +458,7 @@ adjust the template manually to switch the question and answer."""))
         f.font.setCurrentFont(QFont(t.get('bfont', "Arial")))
         f.fontSize.setValue(t.get('bsize', 12))
         f.buttonBox.accepted.connect(lambda: self.onBrowserDisplayOk(f))
-        d.exec_()
+        d.exec()
 
     def onBrowserDisplayOk(self, f):
         t = self.card.template()
@@ -494,7 +494,7 @@ Enter deck to place new %s cards in, or leave blank:""") %
         bb.rejected.connect(d.close)
         l.addWidget(bb)
         d.setLayout(l)
-        d.exec_()
+        d.exec()
         if not te.text().strip():
             t['did'] = None
         else:
@@ -517,7 +517,7 @@ Enter deck to place new %s cards in, or leave blank:""") %
         else:
             # Delay showing the pop-up.
             self.mw.progress.timer(200, form.fields.showPopup, False)
-        if not diag.exec_():
+        if not diag.exec():
             return
         if form.radioQ.isChecked():
             obj = self.tform.front

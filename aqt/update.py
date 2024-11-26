@@ -63,7 +63,7 @@ def askAndUpdate(mw, ver):
     button = QPushButton(_("Ignore this update"))
     msg.addButton(button, QMessageBox.ButtonRole.RejectRole)
     msg.setDefaultButton(QMessageBox.StandardButton.Yes)
-    ret = msg.exec_()
+    ret = msg.exec()
     if msg.clickedButton() == button:
         # ignore this update
         mw.pm.meta['suppressUpdate'] = ver

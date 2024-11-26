@@ -24,7 +24,7 @@ class Models(QDialog):
         self.form.buttonBox.helpRequested.connect(lambda: openHelp("notetypes"))
         self.setupModels()
         restoreGeom(self, "models")
-        self.exec_()
+        self.exec()
 
     # Models
     ##########################################################################
@@ -114,7 +114,7 @@ class Models(QDialog):
         d.setWindowTitle(_("Options for %s") % self.model['name'])
         frm.buttonBox.helpRequested.connect(lambda: openHelp("latex"))
         restoreGeom(d, "modelopts")
-        d.exec_()
+        d.exec()
         saveGeom(d, "modelopts")
         self.model['latexsvg'] = frm.latexsvg.isChecked()
         self.model['latexPre'] = str(frm.latexHeader.toPlainText())
@@ -188,7 +188,7 @@ class AddModel(QDialog):
         self.dialog.buttonBox.helpRequested.connect(self.onHelp)
 
     def get(self):
-        self.exec_()
+        self.exec()
         return self.model
 
     def reject(self):

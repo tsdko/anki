@@ -23,7 +23,7 @@ class ExportDialog(QDialog):
         self.frm.setupUi(self)
         self.exporter = None
         self.setup(did)
-        self.exec_()
+        self.exec()
 
     def setup(self, did):
         self.exporters = exporters()

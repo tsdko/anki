@@ -37,7 +37,7 @@ class DeckConf(QDialog):
             self.form.secondFilter.setVisible(False)
 
         self.show()
-        self.exec_()
+        self.exec()
         saveGeom(self, "dyndeckconf")
 
     def initialSetup(self):

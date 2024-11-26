@@ -229,7 +229,7 @@ enter your details below.""") %
         vbox.addWidget(bb)
         d.setLayout(vbox)
         d.show()
-        accepted = d.exec_()
+        accepted = d.exec()
         u = user.text()
         p = passwd.text()
         if not accepted or not u or not p:

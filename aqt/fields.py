@@ -28,7 +28,7 @@ class FieldDialog(QDialog):
         self.fillFields()
         self.setupSignals()
         self.form.fieldList.setCurrentRow(0)
-        self.exec_()
+        self.exec()
 
     ##########################################################################
 

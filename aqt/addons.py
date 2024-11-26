@@ -664,7 +664,7 @@ class GetAddons(QDialog):
             _("Browse Add-ons"), QDialogButtonBox.ButtonRole.ActionRole)
         b.clicked.connect(self.onBrowse)
         restoreGeom(self, "getaddons", adjustSize=True)
-        self.exec_()
+        self.exec()
         saveGeom(self, "getaddons")
 
     def onBrowse(self):

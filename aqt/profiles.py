@@ -393,7 +393,7 @@ please see:
         # update list
         f.lang.addItems([x[0] for x in anki.lang.langs])
         f.lang.setCurrentRow(idx)
-        d.exec_()
+        d.exec()
 
     def _onLangSelected(self):
         f = self.langForm

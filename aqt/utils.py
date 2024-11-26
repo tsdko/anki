@@ -56,7 +56,7 @@ def showInfo(text, parent=False, help="", type="info", title="Anki", textFormat=
         b = mb.addButton(QMessageBox.StandardButton.Help)
         b.clicked.connect(lambda: openHelp(help))
         b.setAutoDefault(False)
-    return mb.exec_()
+    return mb.exec()
 
 def showText(txt, parent=None, type="text", run=True, geomKey=None, \
         minWidth=500, minHeight=400, title="Anki", copyBtn=False):
@@ -95,7 +95,7 @@ def showText(txt, parent=None, type="text", run=True, geomKey=None, \
     if geomKey:
         restoreGeom(diag, geomKey)
     if run:
-        diag.exec_()
+        diag.exec()
     else:
         return diag, box
 
@@ -144,7 +144,7 @@ class ButtonedDialog(QMessageBox):
         #self.setLayout(v)
 
     def run(self):
-        self.exec_()
+        self.exec()
         but = self.clickedButton().text()
         if but == "Help":
             # FIXME stop dialog closing?
@@ -210,7 +210,7 @@ def getText(prompt, parent=None, help=None, edit=None, default="",
     d.setWindowModality(Qt.WindowModality.WindowModal)
     if geomKey:
         restoreGeom(d, geomKey)
-    ret = d.exec_()
+    ret = d.exec()
     if geomKey and ret:
         saveGeom(d, geomKey)
     return (str(d.l.text()), ret)
@@ -239,7 +239,7 @@ def chooseList(prompt, choices, startrow=0, parent=None):
     bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
     bb.accepted.connect(d.accept)
     l.addWidget(bb)
-    d.exec_()
+    d.exec()
     return c.currentRow()
 
 def getTag(parent, deck, question, tags="user", **kwargs):
@@ -282,7 +282,7 @@ def getFile(parent, title, cb, filter="*.*", dir=None, key=None, multi=False):
     d.accepted.connect(accept)
     if key:
         restoreState(d, key)
-    d.exec_()
+    d.exec()
     if key:
         saveState(d, key)
     return ret and ret[0]
@@ -515,7 +515,7 @@ class MenuList:
     def popupOver(self, widget):
         qmenu = QMenu()
         self.renderTo(qmenu)
-        qmenu.exec_(widget.mapToGlobal(QPoint(0,0)))
+        qmenu.exec(widget.mapToGlobal(QPoint(0,0)))
 
     # Chunking
     ######################################################################

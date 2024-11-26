@@ -31,7 +31,7 @@ class DeckConf(QDialog):
         # qt doesn't size properly with altered fonts otherwise
         restoreGeom(self, "deckconf", adjustSize=True)
         self.show()
-        self.exec_()
+        self.exec()
         saveGeom(self, "deckconf")
 
     def setupCombos(self):
@@ -77,7 +77,7 @@ class DeckConf(QDialog):
         a.triggered.connect(self.setChildren)
         if not self.childDids:
             a.setEnabled(False)
-        m.exec_(QCursor.pos())
+        m.exec(QCursor.pos())
 
     def onConfChange(self, idx):
         if self.ignoreConfChange:

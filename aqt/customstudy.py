@@ -31,7 +31,7 @@ class CustomStudy(QDialog):
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setupSignals()
         f.radio1.click()
-        self.exec_()
+        self.exec()
 
     def setupSignals(self):
         f = self.form

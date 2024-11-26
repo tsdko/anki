@@ -617,7 +617,7 @@ time = %(time)d;
 
         runHook("Reviewer.contextMenuEvent", self, m)
         qtMenuShortcutWorkaround(m)
-        m.exec_(QCursor.pos())
+        m.exec(QCursor.pos())
 
     def _addMenuItems(self, m, rows):
         for row in rows:

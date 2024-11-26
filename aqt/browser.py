@@ -470,7 +470,7 @@ class Browser(QMainWindow):
         runHook("browser.onContextMenu", self, m)
 
         qtMenuShortcutWorkaround(m)
-        m.exec_(QCursor.pos())
+        m.exec(QCursor.pos())
 
     def updateFont(self):
         # we can't choose different line heights efficiently, so we need
@@ -749,7 +749,7 @@ by clicking on one on the left."""))
             a.setCheckable(True)
             a.setChecked(type in self.model.activeCols)
             a.toggled.connect(lambda b, t=type: self.toggleField(t))
-        m.exec_(gpos)
+        m.exec(gpos)
 
     def toggleField(self, type):
         self.editor.saveNow(lambda: self._toggleField(type))
@@ -1632,7 +1632,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         txt = _("Queue top: %d") % pmin
         txt += "\n" + _("Queue bottom: %d") % pmax
         frm.label.setText(txt)
-        if not d.exec_():
+        if not d.exec():
             return
         self.model.beginReset()
         self.mw.checkpoint(_("Reposition"))
@@ -1654,7 +1654,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         d.setWindowModality(Qt.WindowModality.WindowModal)
         frm = aqt.forms.reschedule.Ui_Dialog()
         frm.setupUi(d)
-        if not d.exec_():
+        if not d.exec():
             return
         self.model.beginReset()
         self.mw.checkpoint(_("Reschedule"))
@@ -1738,7 +1738,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         frm.field.addItems([_("All Fields")] + fields)
         frm.buttonBox.helpRequested.connect(self.onFindReplaceHelp)
         restoreGeom(d, "findreplace")
-        r = d.exec_()
+        r = d.exec()
         saveGeom(d, "findreplace")
         if not r:
             return
@@ -1935,7 +1935,7 @@ class ChangeModel(QDialog):
         restoreGeom(self, "changeModel")
         addHook("reset", self.onReset)
         addHook("currentModelChanged", self.onReset)
-        self.exec_()
+        self.exec()
 
     def setup(self):
         # maps

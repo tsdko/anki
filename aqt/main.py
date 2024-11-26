@@ -1115,7 +1115,7 @@ will be lost. Continue?"""))
         diag.setMinimumHeight(400)
         diag.setMinimumWidth(500)
         restoreGeom(diag, "checkmediadb")
-        diag.exec_()
+        diag.exec()
         saveGeom(diag, "checkmediadb")
 
     def deleteUnused(self, unused, diag):
