@@ -398,7 +398,7 @@ class Editor:
         form.setupUi(d)
         form.buttonBox.helpRequested.connect(lambda: openHelp("editor"))
         form.textEdit.setPlainText(self.note.fields[field])
-        form.textEdit.moveCursor(QTextCursor.End)
+        form.textEdit.moveCursor(QTextCursor.MoveOperation.End)
         d.exec_()
         html = form.textEdit.toPlainText()
         # filter html through beautifulsoup so we can strip out things like a
@@ -502,7 +502,7 @@ to a cloze type first, via Edit>Change Note Type."""))
             if m:
                 highest = max(highest, sorted([int(x) for x in m])[-1])
         # reuse last?
-        if not self.mw.app.keyboardModifiers() & Qt.AltModifier:
+        if not self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.AltModifier:
             highest += 1
         # must start at 1
         highest = max(1, highest)
@@ -853,7 +853,7 @@ class EditorWebView(AnkiWebView):
         self.triggerPageAction(QWebEnginePage.Copy)
 
     def _onPaste(self, mode):
-        extended = self.editor.mw.app.queryKeyboardModifiers() & Qt.ShiftModifier
+        extended = self.editor.mw.app.queryKeyboardModifiers() & Qt.KeyboardModifier.ShiftModifier
         mime = self.editor.mw.app.clipboard().mimeData(mode=mode)
         html, internal = self._processMime(mime)
         if not html:

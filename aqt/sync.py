@@ -199,7 +199,7 @@ AnkiWeb is too busy at the moment. Please try again in a few minutes.""")
     def _getUserPass(self):
         d = QDialog(self.mw)
         d.setWindowTitle("Anki")
-        d.setWindowModality(Qt.WindowModal)
+        d.setWindowModality(Qt.WindowModality.WindowModal)
         vbox = QVBoxLayout()
         l = QLabel(_("""\
 <h1>Account Required</h1>
@@ -222,8 +222,8 @@ enter your details below.""") %
         passwd.setEchoMode(QLineEdit.Password)
         g.addWidget(passwd, 1, 1)
         vbox.addLayout(g)
-        bb = QDialogButtonBox(QDialogButtonBox.Ok|QDialogButtonBox.Cancel)
-        bb.button(QDialogButtonBox.Ok).setAutoDefault(True)
+        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok|QDialogButtonBox.Cancel)
+        bb.button(QDialogButtonBox.StandardButton.Ok).setAutoDefault(True)
         bb.accepted.connect(d.accept)
         bb.rejected.connect(d.reject)
         vbox.addWidget(bb)

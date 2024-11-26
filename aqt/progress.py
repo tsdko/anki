@@ -50,7 +50,7 @@ class ProgressManager:
         # handle GUI events
         if not self.blockUpdates:
             self._maybeShow()
-            self.app.processEvents(QEventLoop.ExcludeUserInputEvents)
+            self.app.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents)
         self.inDB = False
 
     # Safer timers
@@ -100,7 +100,7 @@ class ProgressManager:
                 evt.ignore()
 
         def keyPressEvent(self, evt):
-            if evt.key() == Qt.Key_Escape:
+            if evt.key() == Qt.Key.Key_Escape:
                 evt.ignore()
                 self.wantCancel  = True
 
@@ -120,7 +120,7 @@ class ProgressManager:
         self._win.form.progressBar.setTextVisible(False)
         self._win.form.label.setText(label)
         self._win.setWindowTitle("Anki")
-        self._win.setWindowModality(Qt.ApplicationModal)
+        self._win.setWindowModality(Qt.WindowModality.ApplicationModal)
         self._win.setMinimumWidth(300)
         if immediate:
             self._showWin()
@@ -150,7 +150,7 @@ class ProgressManager:
             self._win.form.progressBar.setValue(self._counter)
         if process and elapsed >= 0.2:
             self._updating = True
-            self.app.processEvents(QEventLoop.ExcludeUserInputEvents)
+            self.app.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents)
             self._updating = False
             self._lastUpdate = time.time()
 
@@ -191,14 +191,14 @@ class ProgressManager:
                 elap = time.time() - self._shown
                 if elap >= 0.5:
                     break
-                self.app.processEvents(QEventLoop.ExcludeUserInputEvents)
+                self.app.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents)
         self._win.cancel()
         self._win = None
         self._shown = False
         self._unsetBusy()
 
     def _setBusy(self):
-        self.mw.app.setOverrideCursor(QCursor(Qt.WaitCursor))
+        self.mw.app.setOverrideCursor(QCursor(Qt.CursorShape.WaitCursor))
 
     def _unsetBusy(self):
         self.app.restoreOverrideCursor()

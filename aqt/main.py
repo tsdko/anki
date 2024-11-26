@@ -40,7 +40,7 @@ class AnkiQt(QMainWindow):
         self.app = app
         self.pm = profileManager
         # init rest of app
-        self.safeMode = self.app.queryKeyboardModifiers() & Qt.ShiftModifier
+        self.safeMode = self.app.queryKeyboardModifiers() & Qt.KeyboardModifier.ShiftModifier
         try:
             self.setupUI()
             self.setupAddons()
@@ -600,18 +600,18 @@ title="%s" %s>%s</button>''' % (
         # toolbar
         tweb = self.toolbarWeb = aqt.webview.AnkiWebView()
         tweb.title = "top toolbar"
-        tweb.setFocusPolicy(Qt.WheelFocus)
+        tweb.setFocusPolicy(Qt.FocusPolicy.WheelFocus)
         self.toolbar = aqt.toolbar.Toolbar(self, tweb)
         self.toolbar.draw()
         # main area
         self.web = aqt.webview.AnkiWebView()
         self.web.title = "main webview"
-        self.web.setFocusPolicy(Qt.WheelFocus)
+        self.web.setFocusPolicy(Qt.FocusPolicy.WheelFocus)
         self.web.setMinimumWidth(400)
         # bottom area
         sweb = self.bottomWeb = aqt.webview.AnkiWebView()
         sweb.title = "bottom toolbar"
-        sweb.setFocusPolicy(Qt.WheelFocus)
+        sweb.setFocusPolicy(Qt.FocusPolicy.WheelFocus)
         # add in a layout
         self.mainLayout = QVBoxLayout()
         self.mainLayout.setContentsMargins(0,0,0,0)
@@ -717,7 +717,7 @@ title="%s" %s>%s</button>''' % (
     def raiseMain(self):
         if not self.app.activeWindow():
             # make sure window is shown
-            self.setWindowState(self.windowState() & ~Qt.WindowMinimized)
+            self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
         return True
 
     def setupStyle(self):
@@ -1102,12 +1102,12 @@ will be lost. Continue?"""))
         text.setReadOnly(True)
         text.setPlainText(report)
         layout.addWidget(text)
-        box = QDialogButtonBox(QDialogButtonBox.Close)
+        box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         layout.addWidget(box)
         if unused:
             b = QPushButton(_("Delete Unused Files"))
             b.setAutoDefault(False)
-            box.addButton(b, QDialogButtonBox.ActionRole)
+            box.addButton(b, QDialogButtonBox.ButtonRole.ActionRole)
             b.clicked.connect(
                 lambda c, u=unused, d=diag: self.deleteUnused(u, d))
 
@@ -1162,8 +1162,8 @@ will be lost. Continue?"""))
         part1 = _("%s to delete:") % part1
         diag, box = showText(part1 + "\n\n" + report, run=False,
                 geomKey="emptyCards")
-        box.addButton(_("Delete Cards"), QDialogButtonBox.AcceptRole)
-        box.button(QDialogButtonBox.Close).setDefault(True)
+        box.addButton(_("Delete Cards"), QDialogButtonBox.ButtonRole.AcceptRole)
+        box.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
         def onDelete():
             saveGeom(diag, "emptyCards")
             QDialog.accept(diag)
@@ -1222,7 +1222,7 @@ will be lost. Continue?"""))
     def onDebugPrint(self, frm):
         cursor = frm.text.textCursor()
         position = cursor.position()
-        cursor.select(QTextCursor.LineUnderCursor)
+        cursor.select(QTextCursor.SelectionType.LineUnderCursor)
         line = cursor.selectedText()
         pfx, sfx = "pp(", ")"
         if not line.startswith(pfx):
@@ -1291,7 +1291,7 @@ will be lost. Continue?"""))
             action.setStatusTip("")
 
     def onMacMinimize(self):
-        self.setWindowState(self.windowState() | Qt.WindowMinimized)
+        self.setWindowState(self.windowState() | Qt.WindowState.WindowMinimized)
 
     # Single instance support
     ##########################################################################
@@ -1321,7 +1321,7 @@ Please ensure a profile is open and Anki is not busy, then try again."""),
         if isWin:
             # on windows we can raise the window by minimizing and restoring
             self.showMinimized()
-            self.setWindowState(Qt.WindowActive)
+            self.setWindowState(Qt.WindowState.WindowActive)
             self.showNormal()
         else:
             # on osx we can raise the window. on unity the icon in the tray will just flash.

@@ -73,7 +73,7 @@ class DataModel(QAbstractTableModel):
     def data(self, index, role):
         if not index.isValid():
             return
-        if role == Qt.FontRole:
+        if role == Qt.ItemDataRole.FontRole:
             if self.activeCols[index.column()] not in (
                 "question", "answer", "noteFld"):
                 return
@@ -87,21 +87,21 @@ class DataModel(QAbstractTableModel):
             f.setPixelSize(t.get("bsize", 12))
             return f
 
-        elif role == Qt.TextAlignmentRole:
-            align = Qt.AlignVCenter
+        elif role == Qt.ItemDataRole.TextAlignmentRole:
+            align = Qt.AlignmentFlag.AlignVCenter
             if self.activeCols[index.column()] not in ("question", "answer",
                "template", "deck", "noteFld", "note"):
-                align |= Qt.AlignHCenter
+                align |= Qt.AlignmentFlag.AlignHCenter
             return align
-        elif role == Qt.DisplayRole or role == Qt.EditRole:
+        elif role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             return self.columnData(index)
         else:
             return
 
     def headerData(self, section, orientation, role):
-        if orientation == Qt.Vertical:
+        if orientation == Qt.Orientation.Vertical:
             return
-        elif role == Qt.DisplayRole and section < len(self.activeCols):
+        elif role == Qt.ItemDataRole.DisplayRole and section < len(self.activeCols):
             type = self.columnType(section)
             txt = None
             for stype, name in self.browser.columns:
@@ -116,8 +116,8 @@ class DataModel(QAbstractTableModel):
             return
 
     def flags(self, index):
-        return Qt.ItemFlag(Qt.ItemIsEnabled |
-                           Qt.ItemIsSelectable)
+        return Qt.ItemFlag(Qt.ItemFlag.ItemIsEnabled |
+                           Qt.ItemFlag.ItemIsSelectable)
 
     # Filtering
     ######################################################################
@@ -217,8 +217,8 @@ class DataModel(QAbstractTableModel):
                 tv.horizontalScrollBar().setValue(h)
             if count < 500:
                 # discard large selections; they're too slow
-                sm.select(items, QItemSelectionModel.SelectCurrent |
-                          QItemSelectionModel.Rows)
+                sm.select(items, QItemSelectionModel.SelectionFlag.SelectCurrent |
+                          QItemSelectionModel.SelectionFlag.Rows)
         else:
             tv.selectRow(0)
 
@@ -348,7 +348,7 @@ class StatusDelegate(QItemDelegate):
             self.browser.mw.progress.blockUpdates = True
 
         if self.model.isRTL(index):
-            option.direction = Qt.RightToLeft
+            option.direction = Qt.LayoutDirection.RightToLeft
 
         col = None
         if c.userFlag() > 0:
@@ -373,7 +373,7 @@ class StatusDelegate(QItemDelegate):
 class Browser(QMainWindow):
 
     def __init__(self, mw):
-        QMainWindow.__init__(self, None, Qt.Window)
+        QMainWindow.__init__(self, None, Qt.WindowType.Window)
         self.mw = mw
         self.col = self.mw.col
         self.lastFilter = ""
@@ -457,7 +457,7 @@ class Browser(QMainWindow):
         self.mw.maybeHideAccelerators(self)
 
         # context menu
-        self.form.tableView.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.form.tableView.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.form.tableView.customContextMenuRequested.connect(self.onContextMenu)
 
     def onContextMenu(self, _point):
@@ -514,7 +514,7 @@ class Browser(QMainWindow):
         self.editor.saveNow(callback)
 
     def keyPressEvent(self, evt):
-        if evt.key() == Qt.Key_Escape:
+        if evt.key() == Qt.Key.Key_Escape:
             self.close()
         else:
             super().keyPressEvent(evt)
@@ -687,7 +687,7 @@ class Browser(QMainWindow):
         hh.setMinimumSectionSize(50)
         hh.setSectionsMovable(True)
         self.setColumnSizes()
-        hh.setContextMenuPolicy(Qt.CustomContextMenu)
+        hh.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         hh.customContextMenuRequested.connect(self.onHeaderContext)
         self.setSortIndicator()
         hh.sortIndicatorChanged.connect(self.onSortChanged)
@@ -733,9 +733,9 @@ by clicking on one on the left."""))
             return
         idx = self.model.activeCols.index(type)
         if self.col.conf['sortBackwards']:
-            ord = Qt.DescendingOrder
+            ord = Qt.SortOrder.DescendingOrder
         else:
-            ord = Qt.AscendingOrder
+            ord = Qt.SortOrder.AscendingOrder
         hh.blockSignals(True)
         hh.setSortIndicator(idx, ord)
         hh.blockSignals(False)
@@ -777,9 +777,9 @@ by clicking on one on the left."""))
 
     def setColumnSizes(self):
         hh = self.form.tableView.horizontalHeader()
-        hh.setSectionResizeMode(QHeaderView.Interactive)
+        hh.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         hh.setSectionResizeMode(hh.logicalIndex(len(self.model.activeCols)-1),
-                         QHeaderView.Stretch)
+                         QHeaderView.ResizeMode.Stretch)
         # this must be set post-resize or it doesn't work
         hh.setCascadingSectionResizes(False)
 
@@ -804,7 +804,7 @@ by clicking on one on the left."""))
             self.itemCollapsed.connect(self.onTreeCollapse)
 
         def keyPressEvent(self, evt):
-            if evt.key() in (Qt.Key_Return, Qt.Key_Enter):
+            if evt.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
                 item = self.currentItem()
                 self.onTreeClick(item, 0)
             else:
@@ -820,20 +820,20 @@ by clicking on one on the left."""))
 
     def setupSidebar(self):
         dw = self.sidebarDockWidget = QDockWidget(_("Sidebar"), self)
-        dw.setFeatures(QDockWidget.DockWidgetClosable)
+        dw.setFeatures(QDockWidget.DockWidgetFeature.DockWidgetClosable)
         dw.setObjectName("Sidebar")
-        dw.setAllowedAreas(Qt.LeftDockWidgetArea)
+        dw.setAllowedAreas(Qt.DockWidgetArea.LeftDockWidgetArea)
         self.sidebarTree = self.SidebarTreeWidget()
         self.sidebarTree.mw = self.mw
         self.sidebarTree.header().setVisible(False)
         dw.setWidget(self.sidebarTree)
         p = QPalette()
-        p.setColor(QPalette.Base, p.window().color())
+        p.setColor(QPalette.ColorRole.Base, p.window().color())
         self.sidebarTree.setPalette(p)
         self.sidebarDockWidget.setFloating(False)
         self.sidebarDockWidget.visibilityChanged.connect(self.onSidebarVisChanged)
         self.sidebarDockWidget.setTitleBarWidget(QWidget())
-        self.addDockWidget(Qt.LeftDockWidgetArea, dw)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dw)
 
     def onSidebarVisChanged(self, visible):
         if visible:
@@ -939,13 +939,13 @@ by clicking on one on the left."""))
                     items.append(txt)
                     txt = ""
             txt = " ".join(items)
-        if self.mw.app.keyboardModifiers() & Qt.AltModifier:
+        if self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.AltModifier:
             txt = "-"+txt
-        if self.mw.app.keyboardModifiers() & Qt.ControlModifier:
+        if self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.ControlModifier:
             cur = str(self.form.searchEdit.lineEdit().text())
             if cur and cur != self._searchPrompt:
                 txt = cur + " " + txt
-        elif self.mw.app.keyboardModifiers() & Qt.ShiftModifier:
+        elif self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier:
             cur = str(self.form.searchEdit.lineEdit().text())
             if cur:
                 txt = cur + " or " + txt
@@ -1131,11 +1131,11 @@ by clicking on one on the left."""))
         w = AnkiWebView()
         l.addWidget(w)
         w.stdHtml(info + "<p>" + reps)
-        bb = QDialogButtonBox(QDialogButtonBox.Close)
+        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         l.addWidget(bb)
         bb.rejected.connect(d.reject)
         d.setLayout(l)
-        d.setWindowModality(Qt.WindowModal)
+        d.setWindowModality(Qt.WindowModality.WindowModal)
         d.resize(500, 400)
         restoreGeom(d, "revlog")
         d.show()
@@ -1259,7 +1259,7 @@ where id in %s""" % ids2str(sf))
     def _openPreview(self):
         self._previewState = "question"
         self._lastPreviewState = None
-        self._previewWindow = QDialog(None, Qt.Window)
+        self._previewWindow = QDialog(None, Qt.WindowType.Window)
         self._previewWindow.setWindowTitle(_("Preview"))
 
         self._previewWindow.finished.connect(self._onPreviewFinished)
@@ -1270,17 +1270,17 @@ where id in %s""" % ids2str(sf))
         vbox.addWidget(self._previewWeb)
         bbox = QDialogButtonBox()
 
-        self._previewReplay = bbox.addButton(_("Replay Audio"), QDialogButtonBox.ActionRole)
+        self._previewReplay = bbox.addButton(_("Replay Audio"), QDialogButtonBox.ButtonRole.ActionRole)
         self._previewReplay.setAutoDefault(False)
         self._previewReplay.setShortcut(QKeySequence("R"))
         self._previewReplay.setToolTip(_("Shortcut key: %s" % "R"))
 
-        self._previewPrev = bbox.addButton("<", QDialogButtonBox.ActionRole)
+        self._previewPrev = bbox.addButton("<", QDialogButtonBox.ButtonRole.ActionRole)
         self._previewPrev.setAutoDefault(False)
         self._previewPrev.setShortcut(QKeySequence("Left"))
         self._previewPrev.setToolTip(_("Shortcut key: Left arrow"))
 
-        self._previewNext = bbox.addButton(">", QDialogButtonBox.ActionRole)
+        self._previewNext = bbox.addButton(">", QDialogButtonBox.ButtonRole.ActionRole)
         self._previewNext.setAutoDefault(True)
         self._previewNext.setShortcut(QKeySequence("Right"))
         self._previewNext.setToolTip(_("Shortcut key: Right arrow or Enter"))
@@ -1292,7 +1292,7 @@ where id in %s""" % ids2str(sf))
         self.previewShowBothSides = QCheckBox(_("Show Both Sides"))
         self.previewShowBothSides.setShortcut(QKeySequence("B"))
         self.previewShowBothSides.setToolTip(_("Shortcut key: %s" % "B"))
-        bbox.addButton(self.previewShowBothSides, QDialogButtonBox.ActionRole)
+        bbox.addButton(self.previewShowBothSides, QDialogButtonBox.ButtonRole.ActionRole)
         self._previewBothSides = self.col.conf.get("previewBothSides", False)
         self.previewShowBothSides.setChecked(self._previewBothSides)
         self.previewShowBothSides.toggled.connect(self._onPreviewShowBothSides)
@@ -1622,7 +1622,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         if not cids2:
             return showInfo(_("Only new cards can be repositioned."))
         d = QDialog(self)
-        d.setWindowModality(Qt.WindowModal)
+        d.setWindowModality(Qt.WindowModality.WindowModal)
         frm = aqt.forms.reposition.Ui_Dialog()
         frm.setupUi(d)
         (pmin, pmax) = self.col.db.first(
@@ -1651,7 +1651,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
 
     def _reschedule(self):
         d = QDialog(self)
-        d.setWindowModality(Qt.WindowModal)
+        d.setWindowModality(Qt.WindowModality.WindowModal)
         frm = aqt.forms.reschedule.Ui_Dialog()
         frm.setupUi(d)
         if not d.exec_():
@@ -1691,7 +1691,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         sm = self.form.tableView.selectionModel()
         items = sm.selection()
         self.form.tableView.selectAll()
-        sm.select(items, QItemSelectionModel.Deselect | QItemSelectionModel.Rows)
+        sm.select(items, QItemSelectionModel.SelectionFlag.Deselect | QItemSelectionModel.Rows)
 
     # Edit: undo
     ######################################################################
@@ -1734,7 +1734,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         d = QDialog(self)
         frm = aqt.forms.findreplace.Ui_Dialog()
         frm.setupUi(d)
-        d.setWindowModality(Qt.WindowModal)
+        d.setWindowModality(Qt.WindowModality.WindowModal)
         frm.field.addItems([_("All Fields")] + fields)
         frm.buttonBox.helpRequested.connect(self.onFindReplaceHelp)
         restoreGeom(d, "findreplace")
@@ -1800,7 +1800,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
             field = fields[frm.fields.currentIndex()]
             self.duplicatesReport(frm.webView, field, frm.search.text(), frm)
         search = frm.buttonBox.addButton(
-            _("Search"), QDialogButtonBox.ActionRole)
+            _("Search"), QDialogButtonBox.ButtonRole.ActionRole)
         search.clicked.connect(onClick)
         d.show()
 
@@ -1809,7 +1809,7 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         res = self.mw.col.findDupes(fname, search)
         if not self._dupesButton:
             self._dupesButton = b = frm.buttonBox.addButton(
-                _("Tag Duplicates"), QDialogButtonBox.ActionRole)
+                _("Tag Duplicates"), QDialogButtonBox.ButtonRole.ActionRole)
             b.clicked.connect(lambda: self._onTagDupes(res))
         t = "<html><body>"
         groups = len(res)
@@ -1860,9 +1860,9 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
             idx = tv.moveCursor(dir, self.mw.app.keyboardModifiers())
         tv.selectionModel().setCurrentIndex(
             idx,
-            QItemSelectionModel.Clear|
-            QItemSelectionModel.Select|
-            QItemSelectionModel.Rows)
+            QItemSelectionModel.SelectionFlag.Clear|
+            QItemSelectionModel.SelectionFlag.Select|
+            QItemSelectionModel.SelectionFlag.Rows)
 
     def onPreviousCard(self):
         self.focusTo = self.editor.currentField
@@ -1882,24 +1882,24 @@ update cards set usn=?, mod=?, did=? where id in """ + scids,
         sm = self.form.tableView.selectionModel()
         idx = sm.currentIndex()
         self._moveCur(None, self.model.index(0, 0))
-        if not self.mw.app.keyboardModifiers() & Qt.ShiftModifier:
+        if not self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier:
             return
         idx2 = sm.currentIndex()
         item = QItemSelection(idx2, idx)
-        sm.select(item, QItemSelectionModel.SelectCurrent|
-                  QItemSelectionModel.Rows)
+        sm.select(item, QItemSelectionModel.SelectionFlag.SelectCurrent|
+                  QItemSelectionModel.SelectionFlag.Rows)
 
     def onLastCard(self):
         sm = self.form.tableView.selectionModel()
         idx = sm.currentIndex()
         self._moveCur(
             None, self.model.index(len(self.model.cards) - 1, 0))
-        if not self.mw.app.keyboardModifiers() & Qt.ShiftModifier:
+        if not self.mw.app.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier:
             return
         idx2 = sm.currentIndex()
         item = QItemSelection(idx, idx2)
-        sm.select(item, QItemSelectionModel.SelectCurrent|
-                  QItemSelectionModel.Rows)
+        sm.select(item, QItemSelectionModel.SelectionFlag.SelectCurrent|
+                  QItemSelectionModel.SelectionFlag.Rows)
 
     def onFind(self):
         self.form.searchEdit.setFocus()
@@ -1930,7 +1930,7 @@ class ChangeModel(QDialog):
         self.oldModel = browser.card.note().model()
         self.form = aqt.forms.changemodel.Ui_Dialog()
         self.form.setupUi(self)
-        self.setWindowModality(Qt.WindowModal)
+        self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setup()
         restoreGeom(self, "changeModel")
         addHook("reset", self.onReset)

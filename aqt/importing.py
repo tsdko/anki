@@ -22,7 +22,7 @@ from anki.lang import ngettext, _
 
 class ChangeMap(QDialog):
     def __init__(self, mw, model, current):
-        QDialog.__init__(self, mw, Qt.Window)
+        QDialog.__init__(self, mw, Qt.WindowType.Window)
         self.mw = mw
         self.model = model
         self.frm = aqt.forms.changemap.Ui_ChangeMap()
@@ -65,12 +65,12 @@ class ChangeMap(QDialog):
 class ImportDialog(QDialog):
 
     def __init__(self, mw, importer):
-        QDialog.__init__(self, mw, Qt.Window)
+        QDialog.__init__(self, mw, Qt.WindowType.Window)
         self.mw = mw
         self.importer = importer
         self.frm = aqt.forms.importing.Ui_ImportDialog()
         self.frm.setupUi(self)
-        self.frm.buttonBox.button(QDialogButtonBox.Help).clicked.connect(
+        self.frm.buttonBox.button(QDialogButtonBox.StandardButton.Help).clicked.connect(
             self.helpRequested)
         self.setupMappingFrame()
         self.setupOptions()
@@ -83,7 +83,7 @@ class ImportDialog(QDialog):
         self.frm.importMode.setCurrentIndex(self.mw.pm.profile.get('importMode', 1))
         # import button
         b = QPushButton(_("Import"))
-        self.frm.buttonBox.addButton(b, QDialogButtonBox.AcceptRole)
+        self.frm.buttonBox.addButton(b, QDialogButtonBox.ButtonRole.AcceptRole)
         self.exec_()
 
     def setupOptions(self):

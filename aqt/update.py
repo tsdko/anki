@@ -57,17 +57,17 @@ def askAndUpdate(mw, ver):
         _('''<h1>Anki Updated</h1>Anki %s has been released.<br><br>''') %
         ver)
     msg = QMessageBox(mw)
-    msg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
-    msg.setIcon(QMessageBox.Information)
+    msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+    msg.setIcon(QMessageBox.Icon.Information)
     msg.setText(baseStr + _("Would you like to download it now?"))
     button = QPushButton(_("Ignore this update"))
-    msg.addButton(button, QMessageBox.RejectRole)
-    msg.setDefaultButton(QMessageBox.Yes)
+    msg.addButton(button, QMessageBox.ButtonRole.RejectRole)
+    msg.setDefaultButton(QMessageBox.StandardButton.Yes)
     ret = msg.exec_()
     if msg.clickedButton() == button:
         # ignore this update
         mw.pm.meta['suppressUpdate'] = ver
-    elif ret == QMessageBox.Yes:
+    elif ret == QMessageBox.StandardButton.Yes:
         openLink(aqt.appWebsite)
 
 def showMessages(mw, data):

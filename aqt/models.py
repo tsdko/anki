@@ -15,7 +15,7 @@ class Models(QDialog):
         self.mw = mw
         self.parent = parent or mw
         self.fromMain = fromMain
-        QDialog.__init__(self, self.parent, Qt.Window)
+        QDialog.__init__(self, self.parent, Qt.WindowType.Window)
         self.col = mw.col
         self.mm = self.col.models
         self.mw.checkpoint(_("Note Types"))
@@ -32,7 +32,7 @@ class Models(QDialog):
     def setupModels(self):
         self.model = None
         f = self.form; box = f.buttonBox
-        t = QDialogButtonBox.ActionRole
+        t = QDialogButtonBox.ButtonRole.ActionRole
         b = box.addButton(_("Add"), t)
         b.clicked.connect(self.onAdd)
         b = box.addButton(_("Rename"), t)
@@ -163,7 +163,7 @@ class AddModel(QDialog):
         self.parent = parent or mw
         self.mw = mw
         self.col = mw.col
-        QDialog.__init__(self, self.parent, Qt.Window)
+        QDialog.__init__(self, self.parent, Qt.WindowType.Window)
         self.model = None
         self.dialog = aqt.forms.addmodel.Ui_Dialog()
         self.dialog.setupUi(self)

@@ -70,7 +70,7 @@ class Reviewer:
             fin = _("Finish")
             diag = askUserDialog("%s %s" % (part1, part2),
                              [_("Continue"), fin])
-            diag.setIcon(QMessageBox.Information)
+            diag.setIcon(QMessageBox.Icon.Information)
             if diag.run() == fin:
                 return self.mw.moveToState("deckBrowser")
             self.mw.col.startTimebox()
@@ -247,10 +247,10 @@ The front of this card is empty. Please run Tools>Empty Cards.""")
         return [
             ("e", self.mw.onEditCurrent),
             (" ", self.onEnterKey),
-            (Qt.Key_Return, self.onEnterKey),
-            (Qt.Key_Enter, self.onEnterKey),
+            (Qt.Key.Key_Return, self.onEnterKey),
+            (Qt.Key.Key_Enter, self.onEnterKey),
             ("r", self.replayAudio),
-            (Qt.Key_F5, self.replayAudio),
+            (Qt.Key.Key_F5, self.replayAudio),
             ("Ctrl+1", lambda: self.setFlag(1)),
             ("Ctrl+2", lambda: self.setFlag(2)),
             ("Ctrl+3", lambda: self.setFlag(3)),

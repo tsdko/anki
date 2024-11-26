@@ -25,15 +25,15 @@ class StudyDeck(QDialog):
         restoreGeom(self, self.geomKey)
         if not cancel:
             self.form.buttonBox.removeButton(
-                self.form.buttonBox.button(QDialogButtonBox.Cancel))
+                self.form.buttonBox.button(QDialogButtonBox.StandardButton.Cancel))
         if buttons:
             for b in buttons:
-                self.form.buttonBox.addButton(b, QDialogButtonBox.ActionRole)
+                self.form.buttonBox.addButton(b, QDialogButtonBox.ButtonRole.ActionRole)
         else:
             b = QPushButton(_("Add"))
             b.setShortcut(QKeySequence("Ctrl+N"))
             b.setToolTip(shortcut(_("Add New Deck (Ctrl+N)")))
-            self.form.buttonBox.addButton(b, QDialogButtonBox.ActionRole)
+            self.form.buttonBox.addButton(b, QDialogButtonBox.ButtonRole.ActionRole)
             b.clicked.connect(self.onAddDeck)
         if title:
             self.setWindowTitle(title)
@@ -46,8 +46,8 @@ class StudyDeck(QDialog):
             self.origNames = names()
         self.name = None
         self.ok = self.form.buttonBox.addButton(
-            accept or _("Study"), QDialogButtonBox.AcceptRole)
-        self.setWindowModality(Qt.WindowModal)
+            accept or _("Study"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.setWindowModality(Qt.WindowModality.WindowModal)
         self.form.buttonBox.helpRequested.connect(lambda: openHelp(help))
         self.form.filter.textEdited.connect(self.redraw)
         self.form.list.itemDoubleClicked.connect(self.accept)
@@ -57,15 +57,15 @@ class StudyDeck(QDialog):
         self.exec_()
 
     def eventFilter(self, obj, evt):
-        if evt.type() == QEvent.KeyPress:
-            if evt.key() == Qt.Key_Up:
+        if evt.type() == QEvent.Type.KeyPress:
+            if evt.key() == Qt.Key.Key_Up:
                 c = self.form.list.count()
                 row = self.form.list.currentRow() - 1
                 if row < 0:
                     row = c - 1
                 self.form.list.setCurrentRow(row)
                 return True
-            elif evt.key() == Qt.Key_Down:
+            elif evt.key() == Qt.Key.Key_Down:
                 c = self.form.list.count()
                 row = self.form.list.currentRow() + 1
                 if row == c:

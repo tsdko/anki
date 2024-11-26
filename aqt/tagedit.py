@@ -18,8 +18,8 @@ class TagEdit(QLineEdit):
             self.completer = TagCompleter(self.model, parent, self)
         else:
             self.completer = QCompleter(self.model, parent)
-        self.completer.setCompletionMode(QCompleter.PopupCompletion)
-        self.completer.setCaseSensitivity(Qt.CaseInsensitive)
+        self.completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+        self.completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.setCompleter(self.completer)
 
     def setCol(self, col):
@@ -35,12 +35,12 @@ class TagEdit(QLineEdit):
         QLineEdit.focusInEvent(self, evt)
 
     def keyPressEvent(self, evt):
-        if evt.key() in (Qt.Key_Up, Qt.Key_Down):
+        if evt.key() in (Qt.Key.Key_Up, Qt.Key.Key_Down):
             # show completer on arrow key up/down
             if not self.completer.popup().isVisible():
                 self.showCompleter()
             return
-        if (evt.key() == Qt.Key_Tab and evt.modifiers() & Qt.ControlModifier):
+        if (evt.key() == Qt.Key.Key_Tab and evt.modifiers() & Qt.KeyboardModifier.ControlModifier):
             # select next completion
             if not self.completer.popup().isVisible():
                 self.showCompleter()
@@ -50,7 +50,7 @@ class TagEdit(QLineEdit):
             if not self.completer.setCurrentRow(cur_row + 1):
                 self.completer.setCurrentRow(0)
             return
-        if evt.key() in (Qt.Key_Enter, Qt.Key_Return):
+        if evt.key() in (Qt.Key.Key_Enter, Qt.Key.Key_Return):
             # apply first completion if no suggestion selected
             selected_row = self.completer.popup().currentIndex().row()
             if selected_row == -1:
@@ -65,8 +65,8 @@ class TagEdit(QLineEdit):
             # if it's a modifier, don't show
             return
         if evt.key() not in (
-            Qt.Key_Enter, Qt.Key_Return, Qt.Key_Escape, Qt.Key_Space,
-            Qt.Key_Tab, Qt.Key_Backspace, Qt.Key_Delete):
+            Qt.Key.Key_Enter, Qt.Key.Key_Return, Qt.Key.Key_Escape, Qt.Key.Key_Space,
+            Qt.Key.Key_Tab, Qt.Key.Key_Backspace, Qt.Key.Key_Delete):
             self.showCompleter()
 
     def showCompleter(self):

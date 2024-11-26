@@ -15,7 +15,7 @@ import aqt.editor, aqt.modelchooser, aqt.deckchooser
 class AddCards(QDialog):
 
     def __init__(self, mw):
-        QDialog.__init__(self, None, Qt.Window)
+        QDialog.__init__(self, None, Qt.WindowType.Window)
         mw.setupDialogGC(self)
         self.mw = mw
         self.form = aqt.forms.addcards.Ui_Dialog()
@@ -49,7 +49,7 @@ class AddCards(QDialog):
 
     def setupButtons(self):
         bb = self.form.buttonBox
-        ar = QDialogButtonBox.ActionRole
+        ar = QDialogButtonBox.ButtonRole.ActionRole
         # add
         self.addButton = bb.addButton(_("Add"), ar)
         self.addButton.clicked.connect(self.addCards)
@@ -58,12 +58,12 @@ class AddCards(QDialog):
         # close
         self.closeButton = QPushButton(_("Close"))
         self.closeButton.setAutoDefault(False)
-        bb.addButton(self.closeButton, QDialogButtonBox.RejectRole)
+        bb.addButton(self.closeButton, QDialogButtonBox.ButtonRole.RejectRole)
         # help
         self.helpButton = QPushButton(_("Help"), clicked=self.helpRequested)
         self.helpButton.setAutoDefault(False)
         bb.addButton(self.helpButton,
-                                        QDialogButtonBox.HelpRole)
+                                        QDialogButtonBox.ButtonRole.HelpRole)
         # history
         b = bb.addButton(
             _("History")+ " "+downArrow(), ar)
@@ -195,7 +195,7 @@ question on all cards."""), help="AddItems")
 
     def keyPressEvent(self, evt):
         "Show answer on RET or register answer."
-        if (evt.key() in (Qt.Key_Enter, Qt.Key_Return)
+        if (evt.key() in (Qt.Key.Key_Enter, Qt.Key.Key_Return)
             and self.editor.tags.hasFocus()):
             evt.accept()
             return

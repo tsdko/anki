@@ -71,8 +71,8 @@ class DialogManager:
     def open(self, name, *args):
         (creator, instance) = self._dialogs[name]
         if instance:
-            if instance.windowState() & Qt.WindowMinimized:
-                instance.setWindowState(instance.windowState() & ~Qt.WindowMinimized)
+            if instance.windowState() & Qt.WindowState.WindowMinimized:
+                instance.setWindowState(instance.windowState() & ~Qt.WindowState.WindowMinimized)
             instance.activateWindow()
             instance.raise_()
             if hasattr(instance,"reopen"):
@@ -152,9 +152,9 @@ def setupLang(pm, app, force=None):
     builtins.__dict__['ngettext'] = fn_ngettext
     anki.lang.setLang(lang, local=False)
     if lang in ("he","ar","fa"):
-        app.setLayoutDirection(Qt.RightToLeft)
+        app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
     else:
-        app.setLayoutDirection(Qt.LeftToRight)
+        app.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
     # qt
     _qtrans = QTranslator()
     if _qtrans.load("qt_" + lang, dir):
@@ -198,7 +198,7 @@ class AnkiApp(QApplication):
 
     def sendMsg(self, txt):
         sock = QLocalSocket(self)
-        sock.connectToServer(self.KEY, QIODevice.WriteOnly)
+        sock.connectToServer(self.KEY, QIODevice.OpenModeFlag.WriteOnly)
         if not sock.waitForConnected(self.TMOUT):
             # first instance or previous instance dead
             return False
@@ -225,7 +225,7 @@ class AnkiApp(QApplication):
     ##################################################
 
     def event(self, evt):
-        if evt.type() == QEvent.FileOpen:
+        if evt.type() == QEvent.Type.FileOpen:
             self.appMsg.emit(evt.file() or "raise")
             return True
         return QApplication.event(self, evt)
@@ -307,7 +307,7 @@ def _run(argv=None, exec=True):
 
     # opt in to full hidpi support?
     if not os.environ.get("ANKI_NOHIGHDPI"):
-        QCoreApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
+        QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_EnableHighDpiScaling)
 
     # create the app
     QCoreApplication.setApplicationName("Anki")
@@ -319,7 +319,7 @@ def _run(argv=None, exec=True):
 
     # disable icons on mac; this must be done before window created
     if isMac:
-        app.setAttribute(Qt.AA_DontShowIconsInMenus)
+        app.setAttribute(Qt.ApplicationAttribute.AA_DontShowIconsInMenus)
 
     # proxy configured?
     from urllib.request import proxy_bypass, getproxies

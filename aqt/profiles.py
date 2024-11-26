@@ -402,9 +402,9 @@ please see:
         name = obj[0]
         en = "Are you sure you wish to display Anki's interface in %s?"
         r = QMessageBox.question(
-            None, "Anki", en%name, QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.No)
-        if r != QMessageBox.Yes:
+            None, "Anki", en%name, QMessageBox.StandardButton.Yes | QMessageBox.No,
+            QMessageBox.StandardButton.No)
+        if r != QMessageBox.StandardButton.Yes:
             return self._setDefaultLang()
         self.setLang(code)
 

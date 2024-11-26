@@ -22,7 +22,7 @@ from anki.lang import _, ngettext
 class CardLayout(QDialog):
 
     def __init__(self, mw, note, ord=0, parent=None, addMode=False):
-        QDialog.__init__(self, parent or mw, Qt.Window)
+        QDialog.__init__(self, parent or mw, Qt.WindowType.Window)
         mw.setupDialogGC(self)
         self.mw = aqt.mw
         self.parent = parent or mw
@@ -55,7 +55,7 @@ class CardLayout(QDialog):
         self.setLayout(v1)
         self.redraw()
         restoreGeom(self, "CardLayout")
-        self.setWindowModality(Qt.ApplicationModal)
+        self.setWindowModality(Qt.WindowModality.ApplicationModal)
         self.show()
         # take the focus away from the first input area when starting up,
         # as users tend to accidentally type into the template
@@ -490,7 +490,7 @@ Enter deck to place new %s cards in, or leave blank:""") %
         if t['did']:
             te.setText(self.col.decks.get(t['did'])['name'])
             te.selectAll()
-        bb = QDialogButtonBox(QDialogButtonBox.Close)
+        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         bb.rejected.connect(d.close)
         l.addWidget(bb)
         d.setLayout(l)

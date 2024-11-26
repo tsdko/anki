@@ -12,13 +12,13 @@ from anki.lang import _
 class Preferences(QDialog):
 
     def __init__(self, mw):
-        QDialog.__init__(self, mw, Qt.Window)
+        QDialog.__init__(self, mw, Qt.WindowType.Window)
         self.mw = mw
         self.prof = self.mw.pm.profile
         self.form = aqt.forms.preferences.Ui_Preferences()
         self.form.setupUi(self)
-        self.form.buttonBox.button(QDialogButtonBox.Help).setAutoDefault(False)
-        self.form.buttonBox.button(QDialogButtonBox.Close).setAutoDefault(False)
+        self.form.buttonBox.button(QDialogButtonBox.StandardButton.Help).setAutoDefault(False)
+        self.form.buttonBox.button(QDialogButtonBox.StandardButton.Close).setAutoDefault(False)
         self.form.buttonBox.helpRequested.connect(lambda: openHelp("profileprefs"))
         self.silentlyClose = True
         self.setupLang()

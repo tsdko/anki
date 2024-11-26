@@ -20,9 +20,9 @@ class DeckConf(QDialog):
         else:
             label = _("Rebuild")
         self.ok = self.form.buttonBox.addButton(
-            label, QDialogButtonBox.AcceptRole)
+            label, QDialogButtonBox.ButtonRole.AcceptRole)
         self.mw.checkpoint(_("Options"))
-        self.setWindowModality(Qt.WindowModal)
+        self.setWindowModality(Qt.WindowModality.WindowModal)
         self.form.buttonBox.helpRequested.connect(lambda: openHelp("filtered"))
         self.setWindowTitle(_("Options for %s") % self.deck['name'])
         restoreGeom(self, "dyndeckconf")

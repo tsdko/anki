@@ -16,7 +16,7 @@ import time
 class ExportDialog(QDialog):
 
     def __init__(self, mw, did=None):
-        QDialog.__init__(self, mw, Qt.Window)
+        QDialog.__init__(self, mw, Qt.WindowType.Window)
         self.mw = mw
         self.col = mw.col
         self.frm = aqt.forms.exporting.Ui_ExportDialog()
@@ -43,7 +43,7 @@ class ExportDialog(QDialog):
         self.frm.deck.addItems(self.decks)
         # save button
         b = QPushButton(_("Export..."))
-        self.frm.buttonBox.addButton(b, QDialogButtonBox.AcceptRole)
+        self.frm.buttonBox.addButton(b, QDialogButtonBox.ButtonRole.AcceptRole)
         # set default option if accessed through deck button
         if did:
             name = self.mw.col.decks.get(did)['name']

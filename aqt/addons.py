@@ -509,7 +509,7 @@ class AddonsDialog(QDialog):
         for name, dir in self.addons:
             item = QListWidgetItem(name, addonList)
             if not mgr.isEnabled(dir):
-                item.setForeground(Qt.gray)
+                item.setForeground(Qt.GlobalColor.gray)
             if dir in selected:
                 item.setSelected(True)
 
@@ -661,7 +661,7 @@ class GetAddons(QDialog):
         self.form = aqt.forms.getaddons.Ui_Dialog()
         self.form.setupUi(self)
         b = self.form.buttonBox.addButton(
-            _("Browse Add-ons"), QDialogButtonBox.ActionRole)
+            _("Browse Add-ons"), QDialogButtonBox.ButtonRole.ActionRole)
         b.clicked.connect(self.onBrowse)
         restoreGeom(self, "getaddons", adjustSize=True)
         self.exec_()
@@ -704,7 +704,7 @@ class ConfigEditor(QDialog):
         self.mgr = dlg.mgr
         self.form = aqt.forms.addonconf.Ui_Dialog()
         self.form.setupUi(self)
-        restore = self.form.buttonBox.button(QDialogButtonBox.RestoreDefaults)
+        restore = self.form.buttonBox.button(QDialogButtonBox.StandardButton.RestoreDefaults)
         restore.clicked.connect(self.onRestoreDefaults)
         self.setupFonts()
         self.updateHelp()

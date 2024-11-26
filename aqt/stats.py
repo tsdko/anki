@@ -16,7 +16,7 @@ from anki.lang import _
 class DeckStats(QDialog):
 
     def __init__(self, mw):
-        QDialog.__init__(self, mw, Qt.Window)
+        QDialog.__init__(self, mw, Qt.WindowType.Window)
         mw.setupDialogGC(self)
         self.mw = mw
         self.name = "deckStats"
@@ -31,7 +31,7 @@ class DeckStats(QDialog):
         f.setupUi(self)
         restoreGeom(self, self.name)
         b = f.buttonBox.addButton(_("Save PDF"),
-                                          QDialogButtonBox.ActionRole)
+                                          QDialogButtonBox.ButtonRole.ActionRole)
         b.clicked.connect(self.saveImage)
         b.setAutoDefault(False)
         f.groups.clicked.connect(lambda: self.changeScope("deck"))

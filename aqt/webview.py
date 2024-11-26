@@ -35,7 +35,7 @@ class AnkiWebPage(QWebEnginePage):
         self.setWebChannel(self._channel)
 
         js = QFile(':/qtwebchannel/qwebchannel.js')
-        assert js.open(QIODevice.ReadOnly)
+        assert js.open(QIODevice.OpenModeFlag.ReadOnly)
         js = bytes(js.readAll()).decode('utf-8')
 
         script = QWebEngineScript()
@@ -56,8 +56,8 @@ class AnkiWebPage(QWebEnginePage):
                 pycmd("domDone");
             });
         ''')
-        script.setWorldId(QWebEngineScript.MainWorld)
-        script.setInjectionPoint(QWebEngineScript.DocumentReady)
+        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentReady)
         script.setRunsOnSubFrames(False)
         self.profile().scripts().insert(script)
 
@@ -103,12 +103,12 @@ class AnkiWebView(QWebEngineView):
         self.requiresCol = True
         self.setPage(self._page)
 
-        self._page.profile().setHttpCacheType(QWebEngineProfile.NoCache)
+        self._page.profile().setHttpCacheType(QWebEngineProfile.HttpCacheType.NoCache)
         self.resetHandlers()
         self.allowDrops = False
         self._filterSet = False
         QShortcut(QKeySequence("Esc"), self,
-                  context=Qt.WidgetWithChildrenShortcut, activated=self.onEsc)
+                  context=Qt.ShortcutContext.WidgetWithChildrenShortcut, activated=self.onEsc)
         if isMac:
             for key, fn in [
                 (QKeySequence.Copy, self.onCopy),
@@ -117,17 +117,17 @@ class AnkiWebView(QWebEngineView):
                 (QKeySequence.SelectAll, self.onSelectAll),
             ]:
                 QShortcut(key, self,
-                          context=Qt.WidgetWithChildrenShortcut,
+                          context=Qt.ShortcutContext.WidgetWithChildrenShortcut,
                           activated=fn)
             QShortcut(QKeySequence("ctrl+shift+v"), self,
-                      context=Qt.WidgetWithChildrenShortcut, activated=self.onPaste)
+                      context=Qt.ShortcutContext.WidgetWithChildrenShortcut, activated=self.onPaste)
 
     def eventFilter(self, obj, evt):
         # disable pinch to zoom gesture
         if isinstance(evt, QNativeGestureEvent):
             return True
-        elif evt.type() == QEvent.MouseButtonRelease:
-            if evt.button() == Qt.MidButton and isLin:
+        elif evt.type() == QEvent.Type.MouseButtonRelease:
+            if evt.button() == Qt.MouseButton.MiddleButton and isLin:
                 self.onMiddleClickPaste()
                 return True
             return False
@@ -227,7 +227,7 @@ class AnkiWebView(QWebEngineView):
         if isMac:
             # standard palette does not return correct window color on macOS
             return QColor("#ececec")
-        return self.style().standardPalette().color(QPalette.Window)
+        return self.style().standardPalette().color(QPalette.ColorRole.Window)
 
     def stdHtml(self, body, css=None, js=None, head=""):
         if css is None:
@@ -236,7 +236,7 @@ class AnkiWebView(QWebEngineView):
             js = ["jquery.js"]
 
         palette = self.style().standardPalette()
-        color_hl = palette.color(QPalette.Highlight).name()
+        color_hl = palette.color(QPalette.ColorRole.Highlight).name()
 
         if isWin:
             #T: include a font for your language on Windows, eg: "Segoe UI", "MS Mincho"
@@ -253,8 +253,8 @@ button { -webkit-appearance: none; background: #fff; border: 1px solid #ccc;
 border-radius:5px; font-family: Helvetica }"""
         else:
             family = self.font().family()
-            color_hl_txt = palette.color(QPalette.HighlightedText).name()
-            color_btn = palette.color(QPalette.Button).name()
+            color_hl_txt = palette.color(QPalette.ColorRole.HighlightedText).name()
+            color_btn = palette.color(QPalette.ColorRole.Button).name()
             fontspec = 'font-size:14px;font-family:"%s";'% family
             widgetspec = """
 /* Buttons */

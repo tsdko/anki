@@ -35,25 +35,25 @@ def showInfo(text, parent=False, help="", type="info", title="Anki", textFormat=
     if parent is False:
         parent = aqt.mw.app.activeWindow() or aqt.mw
     if type == "warning":
-        icon = QMessageBox.Warning
+        icon = QMessageBox.Icon.Warning
     elif type == "critical":
-        icon = QMessageBox.Critical
+        icon = QMessageBox.Icon.Critical
     else:
-        icon = QMessageBox.Information
+        icon = QMessageBox.Icon.Information
     mb = QMessageBox(parent)
     if textFormat == "plain":
-        mb.setTextFormat(Qt.PlainText)
+        mb.setTextFormat(Qt.TextFormat.PlainText)
     elif textFormat == "rich":
-        mb.setTextFormat(Qt.RichText)
+        mb.setTextFormat(Qt.TextFormat.RichText)
     elif textFormat is not None:
         raise Exception("unexpected textFormat type")
     mb.setText(text)
     mb.setIcon(icon)
     mb.setWindowTitle(title)
-    b = mb.addButton(QMessageBox.Ok)
+    b = mb.addButton(QMessageBox.StandardButton.Ok)
     b.setDefault(True)
     if help:
-        b = mb.addButton(QMessageBox.Help)
+        b = mb.addButton(QMessageBox.StandardButton.Help)
         b.clicked.connect(lambda: openHelp(help))
         b.setAutoDefault(False)
     return mb.exec_()
@@ -73,14 +73,14 @@ def showText(txt, parent=None, type="text", run=True, geomKey=None, \
     else:
         text.setHtml(txt)
     layout.addWidget(text)
-    box = QDialogButtonBox(QDialogButtonBox.Close)
+    box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
     layout.addWidget(box)
     if copyBtn:
         def onCopy():
             QApplication.clipboard().setText(text.toPlainText())
         btn = QPushButton(_("Copy to Clipboard"))
         btn.clicked.connect(onCopy)
-        box.addButton(btn, QDialogButtonBox.ActionRole)
+        box.addButton(btn, QDialogButtonBox.ButtonRole.ActionRole)
     def onReject():
         if geomKey:
             saveGeom(diag, geomKey)
@@ -106,21 +106,21 @@ def askUser(text, parent=None, help="", defaultno=False, msgfunc=None, \
         parent = aqt.mw.app.activeWindow()
     if not msgfunc:
         msgfunc = QMessageBox.question
-    sb = QMessageBox.Yes | QMessageBox.No
+    sb = QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
     if help:
-        sb |= QMessageBox.Help
+        sb |= QMessageBox.StandardButton.Help
     while 1:
         if defaultno:
-            default = QMessageBox.No
+            default = QMessageBox.StandardButton.No
         else:
-            default = QMessageBox.Yes
+            default = QMessageBox.StandardButton.Yes
         r = msgfunc(parent, title, text, sb, default)
-        if r == QMessageBox.Help:
+        if r == QMessageBox.StandardButton.Help:
 
             openHelp(help)
         else:
             break
-    return r == QMessageBox.Yes
+    return r == QMessageBox.StandardButton.Yes
 
 class ButtonedDialog(QMessageBox):
 
@@ -129,7 +129,7 @@ class ButtonedDialog(QMessageBox):
         self.buttons = []
         self.setWindowTitle(title)
         self.help = help
-        self.setIcon(QMessageBox.Warning)
+        self.setIcon(QMessageBox.Icon.Warning)
         self.setText(text)
         # v = QVBoxLayout()
         # v.addWidget(QLabel(text))
@@ -137,9 +137,9 @@ class ButtonedDialog(QMessageBox):
         # v.addWidget(box)
         for b in buttons:
             self.buttons.append(
-                self.addButton(b, QMessageBox.AcceptRole))
+                self.addButton(b, QMessageBox.ButtonRole.AcceptRole))
         if help:
-            self.addButton(_("Help"), QMessageBox.HelpRole)
+            self.addButton(_("Help"), QMessageBox.ButtonRole.HelpRole)
             buttons.append(_("Help"))
         #self.setLayout(v)
 
@@ -181,16 +181,16 @@ class GetTextDialog(QDialog):
             self.l.setText(default)
             self.l.selectAll()
         v.addWidget(self.l)
-        buts = QDialogButtonBox.Ok | QDialogButtonBox.Cancel
+        buts = QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.Cancel
         if help:
-            buts |= QDialogButtonBox.Help
+            buts |= QDialogButtonBox.StandardButton.Help
         b = QDialogButtonBox(buts)
         v.addWidget(b)
         self.setLayout(v)
-        b.button(QDialogButtonBox.Ok).clicked.connect(self.accept)
-        b.button(QDialogButtonBox.Cancel).clicked.connect(self.reject)
+        b.button(QDialogButtonBox.StandardButton.Ok).clicked.connect(self.accept)
+        b.button(QDialogButtonBox.StandardButton.Cancel).clicked.connect(self.reject)
         if help:
-            b.button(QDialogButtonBox.Help).clicked.connect(self.helpRequested)
+            b.button(QDialogButtonBox.StandardButton.Help).clicked.connect(self.helpRequested)
 
     def accept(self):
         return QDialog.accept(self)
@@ -207,7 +207,7 @@ def getText(prompt, parent=None, help=None, edit=None, default="",
         parent = aqt.mw.app.activeWindow() or aqt.mw
     d = GetTextDialog(parent, prompt, help=help, edit=edit,
                       default=default, title=title, **kwargs)
-    d.setWindowModality(Qt.WindowModal)
+    d.setWindowModality(Qt.WindowModality.WindowModal)
     if geomKey:
         restoreGeom(d, geomKey)
     ret = d.exec_()
@@ -227,7 +227,7 @@ def chooseList(prompt, choices, startrow=0, parent=None):
     if not parent:
         parent = aqt.mw.app.activeWindow()
     d = QDialog(parent)
-    d.setWindowModality(Qt.WindowModal)
+    d.setWindowModality(Qt.WindowModality.WindowModal)
     l = QVBoxLayout()
     d.setLayout(l)
     t = QLabel(prompt)
@@ -236,7 +236,7 @@ def chooseList(prompt, choices, startrow=0, parent=None):
     c.addItems(choices)
     c.setCurrentRow(startrow)
     l.addWidget(c)
-    bb = QDialogButtonBox(QDialogButtonBox.Ok)
+    bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
     bb.accepted.connect(d.accept)
     l.addWidget(bb)
     d.exec_()
@@ -315,7 +315,7 @@ def getSaveFile(parent, title, dir_description, key, ext, fname=None):
 
 def saveGeom(widget, key):
     key += "Geom"
-    if isMac and widget.windowState() & Qt.WindowFullScreen:
+    if isMac and widget.windowState() & Qt.WindowState.WindowFullScreen:
         geom = None
     else:
         geom = widget.saveGeometry()
@@ -406,7 +406,7 @@ def shortcut(key):
 
 def maybeHideClose(bbox):
     if isMac:
-        b = bbox.button(QDialogButtonBox.Close)
+        b = bbox.button(QDialogButtonBox.StandardButton.Close)
         if b:
             bbox.removeButton(b)
 
@@ -443,13 +443,13 @@ def tooltip(msg, period=3000, parent=None):
 <td>%s</td>
 </tr>
 </table>""" % msg, aw)
-    lab.setFrameStyle(QFrame.Panel)
+    lab.setFrameStyle(QFrame.Shape.Panel)
     lab.setLineWidth(2)
-    lab.setWindowFlags(Qt.ToolTip)
+    lab.setWindowFlags(Qt.WindowType.ToolTip)
     if not theme_manager.night_mode:
         p = QPalette()
-        p.setColor(QPalette.Window, QColor("#feffc4"))
-        p.setColor(QPalette.WindowText, QColor("#000000"))
+        p.setColor(QPalette.ColorRole.Window, QColor("#feffc4"))
+        p.setColor(QPalette.ColorRole.WindowText, QColor("#000000"))
         lab.setPalette(p)
     lab.move(
         aw.mapToGlobal(QPoint(0, -100 + aw.height())))

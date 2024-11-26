@@ -8,15 +8,15 @@ from aqt.utils import saveGeom, restoreGeom
 class TagLimit(QDialog):
 
     def __init__(self, mw, parent):
-        QDialog.__init__(self, parent, Qt.Window)
+        QDialog.__init__(self, parent, Qt.WindowType.Window)
         self.mw = mw
         self.parent = parent
         self.deck = self.parent.deck
         self.dialog = aqt.forms.taglimit.Ui_Dialog()
         self.dialog.setupUi(self)
-        s = QShortcut(QKeySequence("ctrl+d"), self.dialog.activeList, context=Qt.WidgetShortcut)
+        s = QShortcut(QKeySequence("ctrl+d"), self.dialog.activeList, context=Qt.ShortcutContext.WidgetShortcut)
         s.activated.connect(self.dialog.activeList.clearSelection)
-        s = QShortcut(QKeySequence("ctrl+d"), self.dialog.inactiveList, context=Qt.WidgetShortcut)
+        s = QShortcut(QKeySequence("ctrl+d"), self.dialog.inactiveList, context=Qt.ShortcutContext.WidgetShortcut)
         s.activated.connect(self.dialog.inactiveList.clearSelection)
         self.rebuildTagList()
         restoreGeom(self, "tagLimit")
@@ -42,19 +42,19 @@ class TagLimit(QDialog):
                 item = QListWidgetItem(t.replace("_", " "))
                 self.dialog.activeList.addItem(item)
                 if t in yesHash:
-                    mode = QItemSelectionModel.Select
+                    mode = QItemSelectionModel.SelectionFlag.Select
                     self.dialog.activeCheck.setChecked(True)
                 else:
-                    mode = QItemSelectionModel.Deselect
+                    mode = QItemSelectionModel.SelectionFlag.Deselect
                 idx = self.dialog.activeList.indexFromItem(item)
                 self.dialog.activeList.selectionModel().select(idx, mode)
                 # inactive
                 item = QListWidgetItem(t.replace("_", " "))
                 self.dialog.inactiveList.addItem(item)
                 if t in noHash:
-                    mode = QItemSelectionModel.Select
+                    mode = QItemSelectionModel.SelectionFlag.Select
                 else:
-                    mode = QItemSelectionModel.Deselect
+                    mode = QItemSelectionModel.SelectionFlag.Deselect
                 idx = self.dialog.inactiveList.indexFromItem(item)
                 self.dialog.inactiveList.selectionModel().select(idx, mode)
 

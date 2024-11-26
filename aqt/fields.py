@@ -10,7 +10,7 @@ from anki.lang import _, ngettext
 class FieldDialog(QDialog):
 
     def __init__(self, mw, note, ord=0, parent=None):
-        QDialog.__init__(self, parent or mw) #, Qt.Window)
+        QDialog.__init__(self, parent or mw) #, Qt.WindowType.Window)
         self.mw = aqt.mw
         self.parent = parent or mw
         self.note = note
@@ -21,8 +21,8 @@ class FieldDialog(QDialog):
         self.form = aqt.forms.fields.Ui_Dialog()
         self.form.setupUi(self)
         self.setWindowTitle(_("Fields for %s") % self.model['name'])
-        self.form.buttonBox.button(QDialogButtonBox.Help).setAutoDefault(False)
-        self.form.buttonBox.button(QDialogButtonBox.Close).setAutoDefault(False)
+        self.form.buttonBox.button(QDialogButtonBox.StandardButton.Help).setAutoDefault(False)
+        self.form.buttonBox.button(QDialogButtonBox.StandardButton.Close).setAutoDefault(False)
         self.currentIdx = None
         self.oldSortField = self.model['sortf']
         self.fillFields()

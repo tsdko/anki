@@ -23,10 +23,10 @@ class DeckConf(QDialog):
         self.mw.checkpoint(_("Options"))
         self.setupCombos()
         self.setupConfs()
-        self.setWindowModality(Qt.WindowModal)
+        self.setWindowModality(Qt.WindowModality.WindowModal)
         self.form.buttonBox.helpRequested.connect(lambda: openHelp("deckoptions"))
         self.form.confOpts.clicked.connect(self.confOpts)
-        self.form.buttonBox.button(QDialogButtonBox.RestoreDefaults).clicked.connect(self.onRestore)
+        self.form.buttonBox.button(QDialogButtonBox.StandardButton.RestoreDefaults).clicked.connect(self.onRestore)
         self.setWindowTitle(_("Options for %s") % self.deck['name'])
         # qt doesn't size properly with altered fonts otherwise
         restoreGeom(self, "deckconf", adjustSize=True)
