@@ -599,6 +599,8 @@ Flags: frz={} ao={} sv={}
 
 # adapted from version detection in qutebrowser
 def opengl_vendor():
+    if qtmajor != 5:
+        return "unknown"
     old_context = QOpenGLContext.currentContext()
     old_surface = None if old_context is None else old_context.surface()
 
