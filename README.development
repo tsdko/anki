@@ -34,7 +34,7 @@ To use the development version:
 
 $ git clone https://github.com/dae/anki.git
 $ cd anki
-$ ./tools/build_ui.sh
+$ ./tools/build_ui.py
 
 If you get any errors, you will not be able to proceed, so please return to
 the top and check the requirements again.
