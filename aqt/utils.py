@@ -181,7 +181,7 @@ class GetTextDialog(QDialog):
             self.l.setText(default)
             self.l.selectAll()
         v.addWidget(self.l)
-        buts = QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.Cancel
+        buts = QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         if help:
             buts |= QDialogButtonBox.StandardButton.Help
         b = QDialogButtonBox(buts)
