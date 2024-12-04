@@ -22,7 +22,7 @@ def getAudio(parent, encode=True):
     mb = QMessageBox(parent)
     restoreGeom(mb, "audioRecorder")
     mb.setWindowTitle("Anki")
-    mb.setIconPixmap(QPixmap(":/icons/media-record.png"))
+    mb.setIconPixmap(QPixmap("icons:media-record.png"))
     but = QPushButton(_("Save"))
     mb.addButton(but, QMessageBox.ButtonRole.AcceptRole)
     but.setDefault(True)

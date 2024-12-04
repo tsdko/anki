@@ -10,6 +10,7 @@ import tempfile
 import builtins
 import locale
 import gettext
+import pathlib
 
 from aqt.qt import *
 import anki.lang
@@ -337,6 +338,10 @@ def _run(argv=None, exec=True):
 No usable temporary folder found. Make sure C:\\temp exists or TEMP in your \
 environment points to a valid, writable folder.""")
         return
+
+    designer_icon_path = (pathlib.Path(__file__).parent.parent / "designer" / "icons").resolve()
+    print(designer_icon_path)
+    QDir.addSearchPath("icons", str(designer_icon_path))
 
     pm.setupMeta()
 
